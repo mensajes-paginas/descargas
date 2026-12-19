@@ -3,31 +3,51 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mensajes · Sin descarga por ahora</title>
+<title>Mensajes · Descarga</title>
 <meta name="theme-color" content="#0f172a">
 <style>
   :root{--bg:#0f172a;--card:#16213a;--line:#26324e;--txt:#e8edf7;--dim:#93a1bd;--warn:#f6c26b;--warnline:#6b5320;--warnbg:#2a2110}
   *{box-sizing:border-box}
   html,body{margin:0;padding:0}
   body{background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
-  .wrap{max-width:560px;margin:0 auto;padding:24px 16px 48px}
-  h1{font-size:22px;margin:0 0 6px}
-  .sub{color:var(--dim);font-size:14px;margin:0 0 20px}
-  .aviso{border:1px solid var(--warnline);background:var(--warnbg);color:var(--warn);border-radius:14px;padding:16px 18px}
-  .aviso b{display:block;font-size:16px;margin-bottom:6px}
-  .aviso span{font-size:14px;line-height:1.55;display:block;color:#f0d9a8}
-  footer{color:#5f6d88;font-size:12px;line-height:1.6;margin-top:24px;border-top:1px solid var(--line);padding-top:14px}
+  .wrap{max-width:560px;margin:0 auto;padding:20px 16px 48px}
+  h1{font-size:22px;margin:0 0 6px;letter-spacing:-.01em}
+  .sub{color:var(--dim);font-size:14px;margin:0 0 18px}
+  .aviso{border:1px solid var(--warnline);background:var(--warnbg);color:var(--warn);border-radius:14px;padding:14px 16px;margin:0 0 18px}
+  .aviso b{display:block;font-size:15px;margin-bottom:4px}
+  .aviso span{font-size:13.5px;line-height:1.5;display:block;color:#f0d9a8}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+  .card h2{font-size:17px;margin:0 0 4px}
+  .card .g{color:var(--dim);font-size:13.5px;margin:0 0 14px}
+  .datos{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+  .dato{font-size:12px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:5px 10px}
+  .espera{display:block;text-align:center;background:#1b2740;color:var(--dim);border:1px dashed var(--line);font-size:15px;font-weight:600;border-radius:12px;padding:15px 18px}
+  .nota{color:var(--dim);font-size:12.5px;line-height:1.6;margin:16px 0 0}
+  footer{color:#5f6d88;font-size:12px;line-height:1.6;margin-top:22px;border-top:1px solid var(--line);padding-top:14px}
 </style>
 </head>
 <body>
 <div class="wrap">
   <h1>Mensajes</h1>
-  <p class="sub">Sin descarga por ahora</p>
+  <p class="sub">Descarga para revisión</p>
+
   <div class="aviso">
-    <b>No hay descarga disponible</b>
-    <span>Las aplicaciones están en revisión. Cuando haya una versión completa y probada, la descarga se vuelve a abrir aquí.</span>
+    <b>La versión llega en un momento</b>
+    <span>Todavía no hay archivo para descargar. En cuanto esté la compilación, esta página se actualiza con su botón de descarga.</span>
   </div>
-  <footer>Esta página no ofrece archivos ni enlaces de descarga.</footer>
+
+  <div class="card">
+    <h2>Mensajes</h2>
+    <p class="g">Aplicación personal</p>
+    <div class="datos">
+      <span class="dato">Android · arm64</span>
+      <span class="dato">En preparación</span>
+    </div>
+    <span class="espera">Descarga disponible en un momento</span>
+    <p class="nota">Esta página todavía no ofrece ningún archivo.</p>
+  </div>
+
+  <footer>Descarga temporal de prueba.</footer>
 </div>
 </body>
 </html>
