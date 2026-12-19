@@ -1,0 +1,40 @@
+{
+  "formato": 1,
+  "actualizado": "2026-12-19T13:30:00Z",
+  "apps": {
+    "mensajes": {
+      "nombre": "Mensajes",
+      "version": "10209",
+      "versionCode": 10209,
+      "versionName": "10209",
+      "sha256": "6b78b66a4dc52db47e6c2d131edce2e70ca6f5b9da47e5fe4e60ca60ba279316",
+      "bytes": 15279716,
+      "url": "https://github.com/mensajes-paginas/apk/raw/main/mensajes/Mensajes-10209.apk",
+      "estado": "prueba",
+      "anterior": {
+        "version": "10197",
+        "versionCode": 10197,
+        "sha256": "cc4d2b753813edb60537ff4c876298f7730abc79ada673a431a17b0a3d7be499",
+        "bytes": 15341250,
+        "url": "https://github.com/mensajes-paginas/apk/raw/main/mensajes/Mensajes-10197.apk"
+      }
+    },
+    "negocio": {
+      "nombre": "Mensajes Negocio",
+      "version": "21",
+      "versionCode": 10021,
+      "versionName": "21",
+      "sha256": "d29a3d240e794640a7a29cf2a272d3fab7b48b26fcdba9574b7f81b1f5382625",
+      "bytes": 15283812,
+      "url": "https://github.com/mensajes-paginas/apk/raw/main/negocio/MensajesNegocio-21.apk",
+      "estado": "prueba",
+      "anterior": {
+        "version": "20",
+        "versionCode": 10020,
+        "sha256": "593165d5e15e98b1f94d34b5ee0e0aa449a34260529810f6c593de8d15bca57b",
+        "bytes": 15283812,
+        "url": "https://github.com/mensajes-paginas/apk/raw/main/negocio/MensajesNegocio-20.apk"
+      }
+    }
+  }
+}
