@@ -45,11 +45,12 @@
   }
   a.btn:active{background:var(--blue2)}
   a.btn svg{width:19px;height:19px;flex:none}
-  .sha{color:#6b7a99;font-size:11.5px;line-height:1.5;margin:12px 0 0;word-break:break-all;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  .file{color:#7c8aa8;font-size:12px;margin:12px 0 0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-all}
+  .sha{color:#6b7a99;font-size:11px;line-height:1.5;margin:6px 0 0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-all}
+  .sha b{color:#8fa0c0;font-weight:600}
   .note{color:var(--dim);font-size:13px;line-height:1.5;margin:22px 0 0}
   .note b{color:var(--txt)}
   footer{color:#5f6d88;font-size:12px;line-height:1.6;margin-top:26px;border-top:1px solid var(--line);padding-top:16px}
-  .hidden{display:none}
 </style>
 </head>
 <body>
@@ -74,44 +75,42 @@
 </div>
 
 <script>
-  // Las apps y sus carpetas dentro de mensajes-paginas/apk.
+  // Carpetas dentro de mensajes-paginas/apk. La versión y el sha256 salen de versiones.json,
+  // que se actualiza al subir cada APK; la página no se toca.
   var APPS = [
     {
       folder: "mensajes", prefix: "Mensajes-", name: "Mensajes",
       pkg: "com.mensajes.app", versionBase: 0,
       desc: "Tu app personal: mensajes, canales, grupos, bots y tu página.",
-      fallback: { file: "Mensajes-10191.apk", size: 15328962,
-                  sha: "a7d274178dabbf01d6083f6cc257981f980eebc0740f4597559f05e51a059cb8", date: "2026-12-19" }
+      fallback: { archivo: "Mensajes-10191.apk", versionCode: "10191", tamano: 15328962,
+                  sha256: "a7d274178dabbf01d6083f6cc257981f980eebc0740f4597559f05e51a059cb8", fecha: "2026-12-19" }
     },
     {
       folder: "negocio", prefix: "MensajesNegocio-", name: "Mensajes Negocio",
       pkg: "com.mensajes.negocio", versionBase: 10000,
       desc: "La app del negocio: catálogo, tienda y la página del local.",
-      fallback: { file: "MensajesNegocio-9.apk", size: 15328962,
-                  sha: "bb152b18faa68669ad0f2e947e0b416caa55af56f26eeaccee217eb26ce8fe4b", date: "2026-12-19" }
+      fallback: { archivo: "MensajesNegocio-9.apk", versionCode: "10009", tamano: 15328962,
+                  sha256: "bb152b18faa68669ad0f2e947e0b416caa55af56f26eeaccee217eb26ce8fe4b", fecha: "2026-12-19" }
     }
   ];
 
   var ORG = "mensajes-paginas", REPO = "apk", BRANCH = "main";
+  var RAW = "https://raw.githubusercontent.com/" + ORG + "/" + REPO + "/" + BRANCH;
   var API = "https://api.github.com/repos/" + ORG + "/" + REPO;
 
-  function rawUrl(folder, file) {
+  function downloadUrl(folder, file) {
     return "https://github.com/" + ORG + "/" + REPO + "/raw/" + BRANCH + "/" + folder + "/" + encodeURIComponent(file);
   }
-  function versionOf(file) {
-    var m = file.match(/(\d+)(?:\.apk)?$/i);
+  function num(file) {
+    var m = String(file).match(/(\d+)(?:\.apk)?$/i);
     return m ? parseInt(m[1], 10) : null;
-  }
-  function versionCode(app, file) {
-    var n = versionOf(file);
-    return n === null ? "—" : String((app.versionBase || 0) + n);
   }
   function mb(bytes) {
     return (bytes / 1048576).toFixed(1).replace(".", ",") + " MB";
   }
   function fecha(iso) {
     try {
-      var d = new Date(iso);
+      var d = new Date(String(iso).length === 10 ? iso + "T12:00:00" : iso);
       return d.toLocaleDateString("es-MX", { day: "numeric", month: "short", year: "numeric" });
     } catch (e) { return iso; }
   }
@@ -121,6 +120,9 @@
     });
   }
   function card(app, info) {
+    var sha = info.sha256
+      ? '<p class="sha"><b>sha256</b> ' + esc(info.sha256) + '</p>'
+      : '';
     return '' +
       '<section class="card">' +
         '<h2>' + esc(app.name) + '</h2>' +
@@ -128,74 +130,90 @@
         '<p class="desc">' + esc(app.desc) + '</p>' +
         '<div class="meta">' +
           '<span class="chip">versión <b>' + esc(info.versionCode) + '</b></span>' +
-          '<span class="chip">' + esc(fecha(info.date)) + '</span>' +
-          '<span class="chip">' + esc(mb(info.size)) + '</span>' +
+          '<span class="chip">' + esc(fecha(info.fecha)) + '</span>' +
+          '<span class="chip">' + esc(mb(info.tamano)) + '</span>' +
         '</div>' +
-        '<a class="btn" href="' + rawUrl(app.folder, info.file) + '" download>' +
+        '<a class="btn" href="' + downloadUrl(app.folder, info.archivo) + '" download>' +
           '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 12 5 5 5-5"/><path d="M5 21h14"/></svg>' +
           'Descargar APK' +
         '</a>' +
-        '<p class="sha">' + esc(info.file) + '</p>' +
+        '<p class="file">' + esc(info.archivo) + '</p>' +
+        sha +
       '</section>';
   }
-
-  function fetchJson(url) {
-    return fetch(url, { cache: "no-store", headers: { "Accept": "application/vnd.github+json" } })
-      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+  function paint(list) {
+    document.getElementById("apps").innerHTML = list.map(function (x) { return card(x.app, x.info); }).join("");
   }
 
-  function newestApk(files, prefix) {
-    var best = null, bestV = -1;
-    files.forEach(function (f) {
-      if (f.type !== "file" || !f.name.toLowerCase().endsWith(".apk")) return;
-      if (f.name.indexOf(prefix) !== 0) return;
-      var v = parseInt(versionOf(f.name), 10);
-      if (!isNaN(v) && v > bestV) { bestV = v; best = f; }
-    });
-    return best;
-  }
-
-  function render() {
-    var html = "";
-    APPS.forEach(function (app) {
+  function baseList() {
+    return APPS.map(function (app) {
       var f = app.fallback;
-      html += card(app, {
-        file: f.file, versionCode: versionCode(app, f.file), size: f.size, sha: f.sha, date: f.date
-      });
+      return { app: app, info: { archivo: f.archivo, versionCode: f.versionCode, tamano: f.tamano,
+                                 sha256: f.sha256, fecha: f.fecha } };
     });
-    document.getElementById("apps").innerHTML = html;
-
-    // Con lo que diga el servidor, se corrige solo: versión, fecha, tamaño y sha.
-    APPS.forEach(function (app, i) {
-      fetchJson(API + "/contents/" + app.folder + "?ref=" + BRANCH)
-        .then(function (files) {
-          var best = newestApk(files, app.prefix);
-          if (!best) return null;                      // si no hay APK, no se toca la tarjeta
-          var info = { file: best.name, versionCode: versionCode(app, best.name), size: best.size,
-                       sha: best.sha, date: app.fallback.date };
-          return fetchJson(API + "/commits?path=" + encodeURIComponent(app.folder + "/" + best.name) + "&per_page=1")
-            .then(function (cs) {
-              if (cs && cs[0] && cs[0].commit && cs[0].commit.committer) {
-                info.date = cs[0].commit.committer.date;
-              }
-              return info;
-            })
-            .catch(function () { return info; });
-        })
-        .then(function (info) {
-          if (!info) return;
-          var cards = document.querySelectorAll("#apps .card");
-          if (cards[i]) cards[i].outerHTML = card(app, info);
-        })
-        .catch(function () { /* se queda lo que ya está escrito */ });
-    });
-
-    var d = new Date();
-    document.getElementById("stamp").textContent =
-      "Actualizado " + d.toLocaleDateString("es-MX", { day: "numeric", month: "long", year: "numeric" }) + ".";
   }
 
-  render();
+  // 1) versiones.json: lo que se escribe al subir cada APK. Trae el sha256 de verdad.
+  function fromVersiones() {
+    return fetch(RAW + "/versiones.json?t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (data) {
+        var out = [];
+        APPS.forEach(function (app) {
+          var v = data && data.apps && data.apps[app.folder];
+          if (!v || !v.archivo) return;
+          out.push({ app: app, info: {
+            archivo: v.archivo,
+            versionCode: v.versionCode || String((app.versionBase || 0) + (num(v.archivo) || 0)),
+            tamano: v.tamano || 0,
+            sha256: v.sha256 || "",
+            fecha: v.fecha || ""
+          }});
+        });
+        if (!out.length) throw new Error("vacio");
+        return out;
+      });
+  }
+
+  // 2) Si no hay versiones.json, se pregunta la carpeta a GitHub. Sin sha256.
+  function fromApi() {
+    return Promise.all(APPS.map(function (app) {
+      return fetch(API + "/contents/" + app.folder + "?ref=" + BRANCH + "&t=" + Date.now(),
+                   { cache: "no-store", headers: { "Accept": "application/vnd.github+json" } })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (files) {
+          var best = null, bestV = -1;
+          files.forEach(function (f) {
+            if (f.type !== "file" || !/\.apk$/i.test(f.name) || f.name.indexOf(app.prefix) !== 0) return;
+            var v = num(f.name);
+            if (v !== null && v > bestV) { bestV = v; best = f; }
+          });
+          if (!best) return null;
+          return { app: app, info: {
+            archivo: best.name,
+            versionCode: String((app.versionBase || 0) + bestV),
+            tamano: best.size,
+            sha256: "",
+            fecha: app.fallback.fecha
+          }};
+        })
+        .catch(function () { return null; });
+    })).then(function (rows) {
+      var out = rows.filter(Boolean);
+      if (!out.length) throw new Error("vacio");
+      return out;
+    });
+  }
+
+  paint(baseList());
+  fromVersiones()
+    .catch(fromApi)
+    .then(function (list) { if (list && list.length) paint(list); })
+    .catch(function () { /* se queda lo ya escrito */ });
+
+  var d = new Date();
+  document.getElementById("stamp").textContent =
+    "Actualizado " + d.toLocaleDateString("es-MX", { day: "numeric", month: "long", year: "numeric" }) + ".";
 </script>
 </body>
 </html>
