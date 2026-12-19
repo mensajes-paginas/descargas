@@ -16,7 +16,7 @@
   .aviso{border:1px solid var(--warnline);background:var(--warnbg);color:var(--warn);border-radius:14px;padding:14px 16px;margin:0 0 18px}
   .aviso b{display:block;font-size:15px;margin-bottom:4px}
   .aviso span{font-size:13.5px;line-height:1.5;display:block;color:#f0d9a8}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:0 0 14px}
   .card h2{font-size:17px;margin:0 0 4px}
   .card .g{color:var(--dim);font-size:13.5px;margin:0 0 14px}
   .datos{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
@@ -34,7 +34,7 @@
 
   <div class="aviso">
     <b>Versión de prueba, en revisión</b>
-    <span>Esta es una compilación de prueba que todavía está en revisión. Puede no ser la versión final y puede cambiar sin aviso.</span>
+    <span>Estas son compilaciones de prueba que todavía están en revisión. Pueden no ser la versión final y pueden cambiar sin aviso.</span>
   </div>
 
   <div class="card">
@@ -47,10 +47,23 @@
     </div>
     <a class="btn" href="https://github.com/mensajes-paginas/apk/raw/main/mensajes/Mensajes-10196.apk">Descargar APK</a>
     <p class="hash">sha256 912fbde1514f3e5e1533c1b3ebca12c0978dee73c631432713ccc78307cf9dd4</p>
-    <p class="nota">Si el teléfono pide permiso para instalar aplicaciones de origen desconocido, hay que permitirlo solo para esta instalación.</p>
   </div>
 
-  <footer>Descarga temporal de prueba. Solo la app personal. La app del negocio no está disponible aquí.</footer>
+  <div class="card">
+    <h2>Mensajes Negocio</h2>
+    <p class="g">Aplicación del negocio</p>
+    <div class="datos">
+      <span class="dato">Versión 10010</span>
+      <span class="dato">14.6 MB</span>
+      <span class="dato">Android · arm64</span>
+    </div>
+    <a class="btn" href="https://github.com/mensajes-paginas/apk/raw/main/negocio/MensajesNegocio-10.apk">Descargar APK</a>
+    <p class="hash">sha256 3d527ef6981969fc90d65af25ff1308049bae15525048f7ae56f685f248b9da7</p>
+  </div>
+
+  <p class="nota">Si el teléfono pide permiso para instalar aplicaciones de origen desconocido, hay que permitirlo solo para esta instalación.</p>
+
+  <footer>Descarga temporal de prueba. Las dos aplicaciones van en el mismo aviso de revisión.</footer>
 </div>
 </body>
 </html>
