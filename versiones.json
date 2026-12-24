@@ -1,13 +1,13 @@
 {
   "esquema": 1,
   "com.mensajes.negocio": {
-    "versionCode": 10302,
-    "versionName": "302",
-    "apk": "MensajesNegocio-302.apk",
-    "url": "https://github.com/sam675805-netizen/mensajes-apk/releases/download/v10302-negocio/MensajesNegocio-302.apk",
-    "sha256": "c2f683f1f7f871fe4b16481efe27ee7b4bb153a8088ebd14891ff507b0e2f2cf",
-    "bytes": 48294575,
-    "fecha": "2026-12-24T18:31:00Z",
-    "nota": "302 · 24 dic 2026"
+    "versionCode": 10297,
+    "versionName": "297",
+    "apk": "MensajesNegocio-297.apk",
+    "url": "https://github.com/sam675805-netizen/mensajes-apk/releases/download/v10297-negocio/MensajesNegocio-297.apk",
+    "sha256": "a1fcd97a247d6e02379491e8a99eaa2ff87adfae2e5d4c4f0ada76ffdb1925d7",
+    "bytes": 37935491,
+    "fecha": "2026-12-22T04:28:34Z",
+    "nota": "297 · 21 dic 2026"
   }
 }
